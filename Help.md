@@ -7,6 +7,9 @@ This is Shdr's Help page.
    * [Ctrl+S Update](#upctrls)
 * [Available Uniforms](#unif)
 * [Available Attributes](#attr)
+* [Default Shaders](#defsh)
+   * [Default Vertex](#defvs)
+   * [Default Fragment](#deffs)
 
 ## <a id="upmodes"></a>Update modes
 ### <a id="upauto"></a>Auto Update
@@ -30,4 +33,43 @@ uniform float time;
 ```
 attribute vec3 position;
 attribute vec3 normal;
+```
+
+## <a id="defsh"></a>Default Shaders
+### <a id="defvs"></a>Default Vertex
+```
+precision highp float;
+
+attribute vec3 position;
+attribute vec3 normal;
+
+uniform mat3 normalMatrix;
+uniform mat4 modelViewMatrix;
+uniform mat4 projectionMatrix;
+
+varying vec3 fNormal;
+varying vec3 fPosition;
+
+void main()
+{
+  fNormal = normalize(normalMatrix * normal);
+  vec4 pos = modelViewMatrix * vec4(position, 1.0);
+  fPosition = pos.xyz;
+  gl_Position = projectionMatrix * pos;
+}
+```
+### <a id="deffs"></a>Default Fragment
+```
+precision highp float;
+
+uniform float time;
+uniform vec2 resolution;
+
+varying vec3 fPosition;
+varying vec3 fNormal;
+
+void main()
+{
+  gl_FragColor = vec4(fNormal, 1.0);
+}
 ```
